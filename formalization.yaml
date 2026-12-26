@@ -1,0 +1,183 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Turán Tetrahedron Density Reduction Core (B_cert < 0.557300605771, Constant 107a)"
+  description: >-
+    Zero-Mathlib Lean 4.37.1 pure-kernel formalization of the finite algebraic,
+    symmetry, and signed degree-stationarity reduction core for the 7-vertex
+    flag-algebra upper bound certificate B_cert = 27624129189731083697/49567735803096000000 =
+    0.557300605770... < 0.557300605771 (< [Cor2026]
+    13712639322115603/24605275456776000) on teorth/optimizationproblems
+    Constant 107a. Proves in Solution.lean and its C107aTuran.* import closure
+    (zero sorry, zero native_decide): the finite Fin 3 Turán 5/9 template,
+    full S_5-equivariance of the 1,024 x 5 integer degree-stationarity functional
+    w (via Coxeter generation), positive slope enclosure (5*C + w_min > 0),
+    exact scaling certD = 210*120*S^2, K_4^(3)-freeness of all 26 Gram block
+    types, exact rational bound inequalities 5/9 < B_cert < [Cor2026], and the
+    post-expectation rational signed degree-stationarity reduction theorem. The
+    analytic flag-algebra/Lagrangian bridge (including R -> Q transfer), the
+    asymptotic 5/9 blowup lift, and the exhaustive 1,295,600-class PSD Gram sweep
+    are external to Lean; the computational sweep is bundled and verified by the
+    standalone zero-float Python verifier certificate/verify_107a.py
+    (SHA-256 446c2e949b6e3b214296dfe4d5d66cae5765eee91915af0f77d736d239cbb3d8) on certificate/cert_107a.json (SHA-256 e40ffb4260c8bd32a1ac4018dd8311f4be4e41da66a72d3ab5fc937ce5080480).
+  authors:
+    - "Felix Kamieth"
+  license: "MIT"
+  responsible_maintainers:
+    - "Felix Kamieth"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C65"
+
+sources:
+  - title: "An Exact Seven-Vertex Upper Bound Below 0.557305 for Turán's Tetrahedron Problem"
+    authors:
+      - "T. Correia"
+    id: "doi:10.5281/zenodo.25262954"
+    type: "other"
+    location: "https://doi.org/10.5281/zenodo.25262954"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Introduced the 26-block 7-vertex integer Gram factor and signed 5-vertex
+      degree-stationarity certificate refined by Burer-Monteiro rank escape and
+      re-anchoring here.
+  - title: "Solving Large SDPs from Flag Algebra Problems"
+    authors:
+      - "Bernard Lidický"
+      - "Jan Volec"
+    id: "arXiv:2610.33850"
+    type: "paper"
+    location: "https://arxiv.org/abs/2610.33850"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Published the public seven-vertex flag-algebra cutting-plane SDP upper bound 0.55753."
+  - title: "A New Upper Bound for the Turán Density of the Tetrahedron"
+    authors:
+      - "G. Jeong"
+      - "S. Park"
+      - "S. Im"
+      - "J. Lee"
+      - "H. Yang"
+    id: "arXiv:2609.27495"
+    type: "paper"
+    location: "https://arxiv.org/abs/2609.27495"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Published the 23-type seven-vertex exact flag-algebra certificate (< 0.557789)."
+  - title: "On 3-hypergraphs with forbidden 4-vertex configurations"
+    authors:
+      - "Alexander A. Razborov"
+    id: "doi:10.1137/090747476"
+    type: "paper"
+    location: "SIAM Journal on Discrete Mathematics 24 (2010), 946-963"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Introduced flag algebras and the degree-stationarity differential method for 3-graphs."
+  - title: "Optimization Problems: Constant 107a (Turán's tetrahedron density)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/107a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/107a.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Public problem tracker defining C_107 = pi(K_4^(3)) and recording bounds."
+
+status:
+  scope: >-
+    Proves C107aTuran.c107a_turan_upper_bound (the finite algebraic, symmetry,
+    block-type, exact rational inequality, and rational degree-stationarity
+    reduction core) in Solution.lean and its C107aTuran.* import closure using
+    pure kernel reduction (decide +kernel, zero native_decide). sorry_count
+    excludes the single deliberate placeholder sorry in Challenge.lean for
+    Comparator checking. The analytic flag-algebra bridge, asymptotic 5/9 lift,
+    and exhaustive 1,295,600-class PSD Gram sweep are external to Lean (the
+    sweep is verified by bundled zero-float certificate/verify_107a.py with 8/8
+    tamper controls).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "C107aTuran.c107a_turan_upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini (Google Antigravity)"
+      framework: "Google Antigravity"
+      tool_setup: "AI-assisted C++17 proximal SDP / Burer-Monteiro rank-escape optimization, zero-float verifier authoring, and Lean 4.37.1 formalization under human direction"
+      prompting_notes: >-
+        AI assisted with proximal minimax SDP + Burer-Monteiro rank-1 escape optimization
+        over all 1,295,600 7-vertex classes, standalone zero-float verification, and
+        zero-Mathlib Lean 4.37.1 formalization of the reduction core.
+  notes: >-
+    All optimization strategy, verification gates, Lean statement audits, and
+    repository releases were directed, reviewed, and approved by Felix Kamieth.
+
+fidelity:
+  divergences: >-
+    Challenge.lean formalizes the finite algebraic, symmetry, and rational
+    reduction core, NOT an end-to-end asymptotic definition of pi(K_4^(3)).
+    Three bridges remain external to Lean: (1) the analytic flag-algebra and
+    Lagrangian stationarity bridge (defining pi(K_4^(3)), i.i.d. 7-slot sampling,
+    E[L_k(H)] >= 0, E[T(H)] = (p - P/Q)*mu, and R -> Q continuity transfer to the
+    post-expectation scalar hypothesis hcert over Q); (2) the exhaustive
+    1,295,600-class PSD Gram sweep over the 26 integer factor matrices proving
+    D * Phi(H) <= certPeak (discharged externally by bundled zero-float
+    certificate/verify_107a.py); and (3) the asymptotic blowup transfer lifting
+    the finite Fin 3 check (15/27 = 5/9, turanQuadHits <= 3) to pi(K_4^(3)) >= 5/9.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Felix Kamieth"
+  notes: >-
+    Author-side statement audit, independent adversarial red-team review, Lean
+    4.37.1 pure-kernel build, #guard_msgs axiom check (AxiomAudit.lean), and
+    8/8 adversarial tamper gate on certificate/verify_107a.py performed prior
+    to submission.
+
+alignment:
+  namespace: "C107aTuran"
+  statements:
+    - source: "Algebraic, S_5-symmetry, block-type, and rational signed degree-stationarity reduction core for Constant 107a certificate B_cert = 27624129189731083697/49567735803096000000 < 0.557300605771"
+      lean: "C107aTuran.c107a_turan_upper_bound"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Formalizes the finite Turán 5/9 template, full S_5-equivariance of w,
+        positive slope enclosure, exact D scaling, K_4^(3)-freeness of all 26
+        block types, exact inequality 5/9 < B_cert < [Cor2026], and the rational
+        post-expectation signed degree-stationarity reduction theorem. The
+        analytic flag-algebra bridge, asymptotic 5/9 lift, and 1,295,600-class
+        PSD Gram sweep remain external (sweep verified by bundled verify_107a.py).
+
+acknowledgements: >-
+  T. Correia ([Cor2026]) for the 26-block 7-vertex integer Gram factor and
+  signed degree-stationarity certificate; Bernard Lidický and Jan Volec ([LV2026]);
+  G. Jeong, S. Park, S. Im, J. Lee, and H. Yang ([JPILY2026]); Alexander Razborov;
+  Terence Tao, Damek Davis, and Paata Ivanisvili for maintaining optimizationproblems.
